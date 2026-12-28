@@ -551,7 +551,7 @@ monitoring/
 | grafana | grafana/grafana:latest | 3000 | 대시보드 시각화 |
 | node-exporter | prom/node-exporter:latest | 9100 | Monitor EC2 시스템 메트릭 |
 
-- Grafana 비밀번호: `${GRAFANA_PASSWORD:-REMOVED_PASSWORD}`
+- Grafana 비밀번호: `${GRAFANA_PASSWORD:?set GRAFANA_PASSWORD}`
 - 볼륨: `prometheus_data`, `grafana_data` (Named volumes, 컨테이너 재시작 시 데이터 유지)
 - Prometheus 설정: `--storage.tsdb.retention.time=30d`, `--web.enable-admin-api`
 
@@ -636,7 +636,7 @@ sudo systemctl enable --now node_exporter
 
 | 서비스 | URL | 인증 |
 |--------|-----|------|
-| Grafana | http://3.35.247.34:3000 | admin / REMOVED_PASSWORD |
+| Grafana | http://3.35.247.34:3000 | admin / $GRAFANA_PASSWORD |
 | Prometheus | http://3.35.247.34:9090 | 없음 (SG로 접근 제한) |
 | Prometheus Targets | http://3.35.247.34:9090/targets | 타겟 UP/DOWN 상태 확인 |
 
@@ -726,7 +726,7 @@ Utility:
 | CI/CD UI | `services/ui/` 변경 push → S3 동기화 → CloudFront 무효화 | 자동 배포 성공 |
 | CloudWatch | `aws cloudwatch describe-alarms --alarm-name-prefix rag-qa` | 알람 설정 확인 |
 | Prometheus | `http://3.36.217.53:9090/targets` 접속 | 모든 타겟 UP 상태 |
-| Grafana | `http://3.36.217.53:3000` 접속 (admin/REMOVED_PASSWORD) | 대시보드 4개 표시 |
+| Grafana | `http://3.36.217.53:3000` 접속 (admin/$GRAFANA_PASSWORD) | 대시보드 4개 표시 |
 | Node Exporter | Grafana Node Exporter Full 대시보드 | 양 EC2(api, monitor) 메트릭 표시 |
 | E2E | UI에서 정책 질문 → RAG 응답 확인 | 정책 데이터 기반 답변 |
 
