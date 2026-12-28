@@ -230,7 +230,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=policypass2026
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:?set GRAFANA_PASSWORD}
     volumes:
       - grafana_data:/var/lib/grafana
     restart: unless-stopped
@@ -339,4 +339,4 @@ echo ""
 echo "Next steps:"
 echo "  1. SSH: ssh -i ${KEY_NAME}.pem ec2-user@<IP>"
 echo "  2. Deploy API: ./deploy.sh (on API instance)"
-echo "  3. Start monitoring: cd monitoring && docker-compose up -d (on Monitor instance)"
+echo "  3. Start monitoring: cd monitoring && set GRAFANA_PASSWORD in .env && docker-compose up -d (on Monitor instance)"

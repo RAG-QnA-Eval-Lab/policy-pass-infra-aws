@@ -122,7 +122,7 @@ EC2 `policy-pass-monitor`에서 Docker Compose로 운영:
 | 서비스 | 포트 | 역할 |
 |--------|------|------|
 | Prometheus | 9090 | 메트릭 수집 (API + Node Exporter) |
-| Grafana | 3000 | 대시보드 (admin / policypass2026) |
+| Grafana | 3000 | 대시보드 (admin / $GRAFANA_PASSWORD) |
 | Node Exporter | 9100 | 시스템 메트릭 (양 EC2) |
 
 **대시보드**: Node Exporter Full, API Overview, GCP Overview, MongoDB Exporter
