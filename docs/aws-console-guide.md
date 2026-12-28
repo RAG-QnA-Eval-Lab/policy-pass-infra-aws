@@ -629,7 +629,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-REMOVED_PASSWORD}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:?set GRAFANA_PASSWORD}
       - GF_USERS_ALLOW_SIGN_UP=false
     volumes:
       - grafana_data:/var/lib/grafana
@@ -667,7 +667,7 @@ docker-compose up -d
 
 #### 검증
 
-- Grafana: `http://{MONITOR_PUBLIC_IP}:3000` → 로그인 (admin / REMOVED_PASSWORD)
+- Grafana: `http://{MONITOR_PUBLIC_IP}:3000` → 로그인 (admin / $GRAFANA_PASSWORD)
 - Prometheus: `http://{MONITOR_PUBLIC_IP}:9090` → Prometheus UI
 
 > API 서버의 메트릭을 수집하려면 `prometheus.yml`의 `scrape_configs`에 타겟을 추가한다.  
